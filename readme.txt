@@ -1,0 +1,36 @@
+=== CMR FAQ ===
+Contributors: carlosmr96
+Donate link: https://www.paypal.me/carlosmr96/5
+Tags: faq, questions, accordion
+Requires at least: 6.0
+Tested up to: 7.2
+Stable tag: 1.0.0
+Requires PHP: 7.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Create and display frequently asked questions on your website with a shortcode.
+
+== Description ==
+
+Use the title as a question and the editor for the answer. Only public information. Answers support safe HTML. Use [cmr_faqs] on a page. Optional topic (taxonomy slug) and limit (1–50, default 12).
+
+== Installation ==
+
+1. Upload the individual ZIP under Plugins > Add New on a staging site.
+2. Activate the plugin. See Description for usage.
+
+== Frequently Asked Questions ==
+
+= What happens when I deactivate the plugin? =
+
+Your content and settings are retained. Remove any shortcodes from published pages before deactivation.
+
+= Can I use this on a multisite network? =
+
+This version is intended for individual sites. Network-wide activation is not supported.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release. Includes English and Spanish interface strings.

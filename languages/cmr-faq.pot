@@ -1,0 +1,20 @@
+msgid ""
+msgstr "Project-Id-Version: cmr-faq 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "FAQs"
+msgstr ""
+
+msgid "Groups"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "No results."
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Question"
+msgstr ""
