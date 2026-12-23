@@ -1,4 +1,4 @@
-=== CMR FAQ ===
+=== Simple FAQ Accordion ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: faq, questions, accordion

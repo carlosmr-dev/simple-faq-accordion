@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: CMR FAQ
+ * Plugin Name: Simple FAQ Accordion
  * Description: Create and display frequently asked questions on your website with a shortcode.
  * Version: 1.0.0
  * Requires at least: 6.0
@@ -9,7 +9,7 @@
  * Author URI: https://carlosmr.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cmr-faq
+ * Text Domain: simple-faq-accordion
  * Domain Path: /languages
  */
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
     // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'cmr-faq', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    load_plugin_textdomain( 'simple-faq-accordion', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
 const TYPE = 'cmr_faq';
@@ -27,14 +27,14 @@ const TOPIC = 'cmr_faq_topic';
 
 function register_content() {
     register_post_type( TYPE, array(
-        'labels' => array( 'name' => __('FAQs', 'cmr-faq'), 'singular_name' => __('Question', 'cmr-faq'), 'add_new_item' => __('Question', 'cmr-faq') ),
+        'labels' => array( 'name' => __('FAQs', 'simple-faq-accordion'), 'singular_name' => __('Question', 'simple-faq-accordion'), 'add_new_item' => __('Question', 'simple-faq-accordion') ),
         'public' => false, 'show_ui' => true, 'show_in_rest' => false,
         'has_archive' => false, 'rewrite' => false,
         'menu_icon' => 'dashicons-editor-help',
         'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes' ),
     ) );
     register_taxonomy( TOPIC, TYPE, array(
-        'label' => __('Groups', 'cmr-faq'), 'hierarchical' => true, 'show_admin_column' => true,
+        'label' => __('Groups', 'simple-faq-accordion'), 'hierarchical' => true, 'show_admin_column' => true,
         'public' => false, 'show_ui' => true, 'show_in_rest' => false, 'rewrite' => false,
     ) );
 }
@@ -63,14 +63,14 @@ add_shortcode( 'cmr_faqs', static function ( $atts ) {
 
     $list = new \WP_Query( $args );
 
-    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'cmr-faq') ) . '</p>';
+    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'simple-faq-accordion') ) . '</p>';
     foreach ( $list->posts as $item ) {
         $id = $item->ID;
         $title = esc_html( get_the_title( $id ) );
         $html .= '<details style="padding-block:1em;border-bottom:1px solid currentColor"><summary style="cursor:pointer">' . $title . '</summary>' . wp_kses_post( wpautop( $item->post_content ) ) . '</details>';
     }
-    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_faq_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'cmr-faq') ) . '</a> ';
-    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_faq_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'cmr-faq') ) . '</a>';
+    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_faq_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'simple-faq-accordion') ) . '</a> ';
+    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_faq_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'simple-faq-accordion') ) . '</a>';
     $busy = false;
     return $html . '</section>';
 } );
